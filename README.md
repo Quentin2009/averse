@@ -73,7 +73,7 @@ Tout est expliqué sur la page [Confidentialité](https://quentin2009.github.io/
 ## ❓ Questions
 
 <details><summary><b>C’est vraiment gratuit ?</b></summary><br>Oui. Le montage tourne sur ton ordinateur, pas sur un serveur payant.</details>
-<details><summary><b>Et sur Mac ou téléphone ?</b></summary><br>L’application marche seulement sur Windows 10 et 11, en 64 bits. L’<a href="https://quentin2009.github.io/averse/#atelier">essai en ligne</a>, lui, marche aussi sur téléphone.</details>
+<details><summary><b>Et sur Mac, Linux ou téléphone ?</b></summary><br>L’application est faite pour Windows 10 et 11. Une version d’essai existe pour Mac et Linux (`Averse-Mac-Linux.tar.gz`, puis `bash installer.sh`). L’<a href="https://quentin2009.github.io/averse/#atelier">essai en ligne</a>, lui, marche aussi sur téléphone.</details>
 <details><summary><b>J’ai le droit d’utiliser n’importe quelle chanson ?</b></summary><br>Non. Utilise seulement ce que tu as le droit de publier. TikTok, YouTube et Instagram peuvent couper le son ou retirer une vidéo.</details>
 <details><summary><b>Où est le code ?</b></summary><br>Ce dépôt contient le site. Le programme est dans les <a href="https://github.com/Quentin2009/averse/releases/latest">Releases</a>.</details>
 

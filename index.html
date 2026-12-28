@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Averse, des vidéos musique sous la pluie</title>
-<meta name="description" content="Averse transforme une chanson en vidéo verticale : ralentie, sombre, sous la pluie, avec les paroles calées. Application Windows gratuite.">
+<meta name="description" content="Averse transforme une chanson en vidéo verticale : ralentie, sombre, sous la pluie, avec les paroles calées. Application gratuite pour Windows, Mac et Linux.">
 <meta name="theme-color" content="#0a0914"><meta property="og:title" content="Averse"><meta property="og:description" content="Une chanson, la nuit, la pluie. Ta vidéo est prête."><meta property="og:image" content="https://quentin2009.github.io/averse/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://quentin2009.github.io/averse/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icone.png"><link rel="preload" as="image" href="eiffel.jpg">
 <style>
@@ -59,7 +59,7 @@ footer{padding:34px 0 40px;font-size:15px;color:var(--soft);background:rgba(8,6,
 <div id="mot" aria-hidden="true"></div>
 <div class="sous"><div><h1 aria-label="Ta musique, la nuit, sous la pluie"><span aria-hidden="true" style="--i:0">Ta</span> <span aria-hidden="true" style="--i:1">musique,</span> <span aria-hidden="true" style="--i:2">la</span> <span aria-hidden="true" style="--i:3">nuit,</span> <span aria-hidden="true" style="--i:4">sous</span> <span aria-hidden="true" style="--i:5">la</span> <span aria-hidden="true" style="--i:6">pluie</span></h1>
 <p class="lead">Averse prend une chanson et fabrique la vidéo : ralentie, sombre, avec les paroles qui tombent au bon moment. Prête pour TikTok, Reels et Shorts.</p></div>
-<div class="cta"><a class="get" data-get href="#installer">Télécharger pour Windows <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6"/></svg></a><button class="pill" id="envoyer" type="button" data-glass="26" hidden>M’envoyer le lien pour mon PC</button><span class="small" id="pour">Gratuit, avec un compte à créer. Windows 10 ou 11.</span><span class="small" id="count" hidden></span></div></div>
+<div class="cta"><a class="get" data-get href="#installer"><span>Télécharger pour Windows</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M6 12l6 6 6-6"/></svg></a><button class="pill" id="envoyer" type="button" data-glass="26" hidden>M’envoyer le lien pour mon PC</button><span class="small" id="pour">Gratuit, avec un compte à créer. Windows 10 ou 11.</span><span class="small" id="count" hidden></span></div></div>
 </div></header>
 <main>
 <section id="exemples" data-fog="1" data-dim=".34"><div class="w"><h2>Faites avec Averse</h2><p class="lead">De vraies vidéos, publiées sur le compte <a href="https://www.tiktok.com/@son_de_minuit" rel="noopener">@son_de_minuit</a>. La même chanson peut sortir ralentie ou accélérée : compare les deux Jet Lag.</p>
@@ -75,6 +75,7 @@ la pluie efface la ville
 et la nuit reste avec moi</textarea></div>
 <div><span class="nom" id="n1">Le décor</span><div class="puces" id="a-lieu" role="group" aria-labelledby="n1"></div></div>
 <div><span class="nom" id="n2">La couleur</span><div class="puces teintes" id="a-teinte" role="group" aria-labelledby="n2"></div></div>
+<div><span class="nom" id="n9">L’ambiance</span><div class="puces" id="a-temps" role="group" aria-labelledby="n9"></div></div>
 <div><span class="nom" id="n3">La vitesse</span><div class="puces" id="a-vitesse" role="group" aria-labelledby="n3"></div></div>
 <div class="puces"><button type="button" id="a-orage" aria-pressed="true">Orage</button><button type="button" id="a-petit" aria-pressed="false">Petits mots</button><button type="button" id="a-son">Mettre ma chanson</button></div>
 <div class="faire"><button class="get" id="a-jouer" type="button">Lancer</button><button class="pill" id="a-garder" type="button">Garder ma vidéo (12 s)</button></div>
@@ -96,39 +97,58 @@ et la nuit reste avec moi</textarea></div>
 <div><h3>Tu gardes la main</h3><p>Rien ne part en ligne sans que tu l’aies demandé.</p></div></div>
 <div><h2>Tes questions</h2><details><summary>C’est vraiment gratuit ?</summary><p>Oui. Le montage se fait sur ton ordinateur, pas sur un serveur payant. Pour caler des paroles automatiquement, il faut une clé Google Gemini : elle est gratuite, avec une limite par jour. Averse te montre où la créer.</p></details>
 <details><summary>Pourquoi un compte ?</summary><p>Pour savoir combien de personnes utilisent Averse. Sont gardés : ton adresse mail, tes jours d’utilisation et la version. Tu peux effacer ton compte dans l’application, en un clic.</p></details>
-<details><summary>Et sur Mac ou téléphone ?</summary><p>Pas pour l’instant. Averse marche sur Windows 10 et 11, en 64 bits. Tu peux ensuite envoyer la vidéo sur ton téléphone pour la publier.</p></details>
+<details><summary>Et sur Mac, Linux ou téléphone ?</summary><p>Averse est fait pour Windows 10 et 11. Une version d’essai existe pour Mac et Linux : elle s’installe par le Terminal et n’a pas encore été essayée sur beaucoup d’ordinateurs. Rien sur téléphone, mais tu peux ensuite envoyer la vidéo sur ton téléphone pour la publier.</p></details>
 <details><summary>J’ai le droit d’utiliser n’importe quelle chanson ?</summary><p>Non. Averse fait le montage, mais les droits de la musique et du clip restent à leurs auteurs. Une plateforme peut couper le son ou retirer la vidéo.</p></details>
 <details><summary>Où trouver un clip que j’ai le droit d’utiliser ?</summary><p>Filme-le toi-même, ou demande son accord à l’artiste : beaucoup de petits artistes disent oui. Tu peux aussi prendre une vidéo libre sur <a href="https://www.pexels.com/fr-fr/videos/" rel="noopener">Pexels</a> ou <a href="https://pixabay.com/fr/videos/" rel="noopener">Pixabay</a>, en lisant bien leurs conditions. Et sans clip, Averse dessine le décor pour toi.</p></details>
 <details><summary>Averse publie à ma place ?</summary><p>Non, sauf si tu relies un compte et que tu l’actives. Par défaut, il prépare la vidéo et le texte.</p></details>
 <details><summary>Comment le supprimer ?</summary><p>Efface d’abord ton compte dans Paramètres. Ensuite, retire Averse dans les applications de Windows, ou efface son dossier. Tes vidéos restent si tu les veux. Tes réglages sont dans le dossier « .fabrique-a-shorts » de ton compte Windows : tu peux l’effacer aussi.</p></details>
 </div></div></section>
 <section id="neuf" data-fog="1" data-dim=".34"><div class="w"><h2>Quoi de neuf</h2><div class="neuf" id="versions"></div></div></section>
-<section class="fin" id="installer" data-fog=".72" data-dim=".12"><div class="w"><div><h2>À toi la nuit</h2><a class="get" data-get href="#installer">Télécharger Averse</a><span class="small" id="note"></span></div>
+<section class="fin" id="installer" data-fog=".72" data-dim=".12"><div class="w"><div><h2>À toi la nuit</h2><a class="get" data-get href="#installer"><span>Télécharger pour Windows</span></a><div class="puces" role="group" aria-label="Ton appareil" style="margin-top:18px"><button type="button" data-sys="windows">Windows</button><button type="button" data-sys="mac">Mac</button><button type="button" data-sys="linux">Linux</button></div><span class="small" id="note" aria-live="polite"></span></div>
 <ol data-glass="36" id="etapes"><li>Fais un clic droit sur <b>Averse.zip</b>, puis « Extraire tout ».</li><li>Ouvre <b>Averse.exe</b> dans le dossier.</li><li>Windows peut afficher un avertissement, car Averse n’est pas signé par une entreprise. À toi de voir si tu fais confiance à ce site.</li><li>Crée ton compte Averse : une adresse mail et un mot de passe.</li><li>Reste connecté la première fois : le moteur vidéo se télécharge.</li></ol></div></section>
 </main>
 <footer><div class="w"><p>Utilise seulement des chansons et des clips que tu as le droit de publier. TikTok, YouTube et Instagram peuvent couper le son ou bloquer une vidéo.</p><p><a href="confidentialite.html">Confidentialité</a></p><p>Averse utilise <a href="https://www.remotion.dev/license">Remotion</a> et <a href="https://nodejs.org">Node.js</a>. Les chansons des vidéos d’exemple appartiennent à leurs auteurs.</p></div></footer>
 <script src="vitre.js"></script>
+<script src="ambiances.js"></script>
 <script src="apercu.js"></script>
 <script>
 {
-// Adresse du fichier : trouvée toute seule sur GitHub Pages (https://COMPTE.github.io/DEPOT/). Ailleurs, écris l'adresse complète ici :
-const FICHIER = '';
+// Le site reconnaît l'appareil et propose le bon fichier. Un bouton ne télécharge que si le fichier est vraiment déposé dans les « Releases » du projet.
 const m = location.hostname.match(/^([\w-]+)\.github\.io$/), repo = location.pathname.split('/')[1] || (m && m[0]);
-const url = FICHIER || (m ? `https://github.com/${m[1]}/${repo}/releases/latest/download/Averse.zip` : '');
-const note = document.querySelector('#note'), ready = () => { note.textContent = ''; document.querySelectorAll('[data-get]').forEach(a => { a.href = url; }); };
-if (FICHIER) ready(); else note.textContent = m ? 'Le téléchargement arrive bientôt.' : 'Le téléchargement s’activera quand le site sera en ligne.';
-// Le bouton ne s'active que si le fichier est vraiment déposé dans les « Releases » du projet.
-if (m) fetch(`https://api.github.com/repos/${m[1]}/${repo}/releases`).then(r => { if (!r.ok) { ready(); return []; } return r.json(); }).then(l => { const f = l.flatMap(r => r.assets || []).filter(a => /^Averse(-Installation\.exe|\.zip)$/.test(a.name)), n = f.reduce((s, a) => s + a.download_count, 0); const der = l.find(r => !r.draft && !r.prerelease); versions(+(/^v(\d+)$/.exec(der?.tag_name || '')?.[1]) || 1); const exe = der && der.assets.find(a => a.name === 'Averse-Installation.exe'); if (f.length) ready(); if (exe) { document.querySelectorAll('a[href$="/Averse.zip"]').forEach(e => { e.href = exe.browser_download_url; }); document.querySelectorAll('#etapes li').forEach((e, i) => { if (i === 0) e.innerHTML = 'Ouvre <b>Averse-Installation.exe</b>.'; if (i === 1) e.innerHTML = 'Clique sur <b>Installer</b>, puis sur « Ouvrir Averse ».'; }); } if (n > 0) { const e = document.querySelector('#count'); e.hidden = false; e.textContent = `${n.toLocaleString('fr-FR')} téléchargement${n > 1 ? 's' : ''}`; } }).catch(() => {});
+const COMPTE = '<li>Crée ton compte Averse : une adresse mail et un mot de passe.</li><li>Reste connecté la première fois : le moteur vidéo se télécharge.</li>';
+const TERMINAL = ouvre => `<li>${ouvre}</li><li>Tape <b>bash installer.sh</b>, puis Entrée. Il faut internet et environ 2 Go libres.</li><li>Averse s’ouvre tout seul, et reste ensuite dans tes applications.</li>${COMPTE}`;
+const SYS = {
+  windows: { nom: 'Windows', pour: 'Gratuit, avec un compte à créer. Windows 10 ou 11.', fichiers: ['Averse-Installation.exe', 'Averse.zip'], etapes: '<li>Ouvre <b>Averse-Installation.exe</b>.</li><li>Clique sur <b>Installer</b>, puis sur « Ouvrir Averse ».</li><li>Windows peut afficher un avertissement, car Averse n’est pas signé par une entreprise. À toi de voir si tu fais confiance à ce site.</li>' + COMPTE },
+  mac: { nom: 'Mac', pour: 'Gratuit, avec un compte à créer. Version d’essai pour Mac : dis-nous si ça coince.', fichiers: ['Averse-Mac-Linux.tar.gz'], etapes: TERMINAL('Double-clique sur <b>Averse-Mac-Linux.tar.gz</b>, puis fais un clic droit sur le dossier <b>Averse</b> et choisis « Nouveau terminal au dossier ».') },
+  linux: { nom: 'Linux', pour: 'Gratuit, avec un compte à créer. Version d’essai pour Linux : dis-nous si ça coince.', fichiers: ['Averse-Mac-Linux.tar.gz'], etapes: TERMINAL('Extrais <b>Averse-Mac-Linux.tar.gz</b>, puis ouvre un terminal dans le dossier <b>Averse</b>.') }
+};
+const PHONE = /Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)), qui = (navigator.userAgentData?.platform || '') + ' ' + navigator.userAgent;
+const detecte = /mac/i.test(qui) ? 'mac' : /linux|x11|cros/i.test(qui) && !/windows/i.test(qui) ? 'linux' : 'windows';
+let systeme = PHONE ? 'windows' : detecte, sortie = null;
+function choisir(k) {
+  systeme = k; const s = SYS[k], f = sortie && s.fichiers.map(n => sortie.assets.find(a => a.name === n)).find(Boolean), q = x => document.querySelector(x);
+  document.querySelectorAll('[data-get]').forEach(e => { e.href = f ? f.browser_download_url : '#installer'; const t = e.querySelector('span'); if (t) t.textContent = 'Télécharger pour ' + s.nom; });
+  document.querySelectorAll('[data-sys]').forEach(e => e.setAttribute('aria-pressed', e.dataset.sys === k));
+  if (!PHONE) q('#pour').textContent = s.pour; q('#etapes').innerHTML = s.etapes;
+  q('#note').textContent = f ? '' : !m ? 'Le téléchargement s’active quand le site est en ligne.' : sortie === null ? 'Je cherche le fichier…' : `La version ${s.nom} arrive bientôt.`;
+}
+document.querySelectorAll('[data-sys]').forEach(e => e.addEventListener('click', () => choisir(e.dataset.sys)));
+choisir(systeme);
+if (m) fetch(`https://api.github.com/repos/${m[1]}/${repo}/releases`).then(r => (r.ok ? r.json() : Promise.reject(new Error('occupé')))).then(l => {
+  sortie = l.find(r => !r.draft && !r.prerelease) || { assets: [] }; versions(+(/^v(\d+)$/.exec(sortie.tag_name || '')?.[1]) || 1); choisir(systeme);
+  const n = l.flatMap(r => r.assets || []).filter(a => /^Averse(-Installation\.exe|-Mac-Linux\.tar\.gz|\.zip)$/.test(a.name)).reduce((s, a) => s + a.download_count, 0);
+  if (n > 0) { const e = document.querySelector('#count'); e.hidden = false; e.textContent = `${n.toLocaleString('fr-FR')} téléchargement${n > 1 ? 's' : ''}`; }
+}).catch(() => { sortie = { assets: Object.values(SYS).flatMap(s => s.fichiers).map(name => ({ name, browser_download_url: `https://github.com/${m[1]}/${repo}/releases/latest/download/${name}` })) }; choisir(systeme); }); // GitHub limite les demandes : adresse directe
 // Versions : seule une version vraiment déposée est annoncée
-const NEUF = [[2, ['Aperçu en direct : la pluie, les mots et ta chanson, avant de créer la vidéo', 'Mes styles : tes réglages gardés et remis en un clic', 'Mises à jour en un clic, sans toucher à tes vidéos']], [1, ['Vidéos sous la pluie, ralenties ou accélérées', 'Paroles calées sur la voix', 'Six décors de nuit, avec orage', 'Un installateur simple, sans droits d’administrateur']]];
+const NEUF = [[2, ['Mode simple : une chanson, un bouton, une vidéo', 'Table de mixage : basses, écho, vitesse et son qui tourne autour de la tête', 'Neige, fumée, vieille cassette, voiture de nuit, et tes propres photos en décor', 'Cinq vidéos d’un coup, ou deux styles en match', 'Paroles à déplacer à la souris', 'Formats TikTok, carré et YouTube, avec une version longue jusqu’à une heure', 'Galerie de styles à partager', 'En français, anglais et espagnol', 'Lecteur d’iPhone : ta pochette, le temps et la barre qui avance', 'Aperçu en direct avant de créer la vidéo', 'Mises à jour en un clic, sans toucher à tes vidéos']], [1, ['Vidéos sous la pluie, ralenties ou accélérées', 'Paroles calées sur la voix', 'Six décors de nuit, avec orage', 'Un installateur simple, sans droits d’administrateur']]];
 function versions(n) { document.querySelector('#versions').innerHTML = NEUF.filter(v => v[0] <= n).map(([v, l]) => `<article data-glass="32"><span class="big">Averse ${v}</span><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join(''); window.Vitre?.panels?.(); }
 versions(1);
 // Téléphone : l'application ne s'installe pas ici, mais l'atelier marche. Le bouton principal y mène.
 const lien = 'https://quentin2009.github.io/averse/';
-if (/Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) {
-  document.querySelector('#pour').textContent = 'L’application marche sur Windows 10 ou 11. L’essai, lui, marche ici.';
+if (PHONE) {
+  document.querySelector('#pour').textContent = 'L’application s’installe sur un ordinateur : Windows, Mac ou Linux. L’essai, lui, marche ici.';
   const b = document.querySelector('.hero .get'); b.removeAttribute('data-get'); b.href = '#atelier'; b.textContent = 'Essayer tout de suite';
-  const e = document.querySelector('#envoyer'); e.hidden = false; e.onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Averse', text: 'Averse, des vidéos musique sous la pluie (Windows)', url: lien }); else { await navigator.clipboard.writeText(lien); e.textContent = 'Lien copié'; } } catch (x) { if (x.name !== 'AbortError') e.textContent = 'quentin2009.github.io/averse'; } };
+  const e = document.querySelector('#envoyer'); e.hidden = false; e.onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Averse', text: 'Averse, des vidéos musique sous la pluie', url: lien }); else { await navigator.clipboard.writeText(lien); e.textContent = 'Lien copié'; } } catch (x) { if (x.name !== 'AbortError') e.textContent = 'quentin2009.github.io/averse'; } };
 }
 const $ = s => document.querySelector(s), V = window.Vitre;
 const PLAY = '<svg class="go1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>', PAUSE = '<svg class="go2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
@@ -154,12 +174,12 @@ const LIEUX = [['eiffel', 'Tour Eiffel'], ['arc', 'Arc'], ['route', 'Route'], ['
 $('#choix').innerHTML = LIEUX.map(([k, n], i) => `<button type="button" data-l="${k}" aria-pressed="${!i}">${n}</button>`).join('');
 $('#choix').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#choix').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); V.show(b.dataset.l); if (!V.ok) document.documentElement.style.backgroundImage = `url(${b.dataset.l}.jpg)`; });
 // Atelier : une petite vidéo faite dans le navigateur (apercu.js), enregistrée sur l'appareil du visiteur
-const A = { lieu: 'eiffel', teinte: 'nuit', vitesse: 1, orage: true, petit: false }, pics = {}, pic = k => pics[k] ||= Object.assign(new Image(), { src: k + '.jpg' });
+const A = { lieu: 'eiffel', teinte: 'nuit', vitesse: 1, temps: 'pluie', orage: true, petit: false }, pics = {}, pic = k => pics[k] ||= Object.assign(new Image(), { src: k + '.jpg' });
 let mots = Apercu.words($('#texte').value), rec = null;
-const vue = Apercu.live($('#ecran'), () => ({ image: pic(A.lieu), words: mots, color: A.teinte, plain: A.petit, storm: A.orage && !V.still, rate: MODES[A.vitesse][2], title: 'Averse', sign: rec ? 'fait avec Averse' : '', beat: now >= 0 ? V.beat : 0 }));
+const vue = Apercu.live($('#ecran'), () => ({ image: pic(A.lieu), words: mots, color: A.teinte, weather: A.temps, plain: A.petit, storm: A.orage && !V.still, rate: MODES[A.vitesse][2], title: 'Averse', sign: rec ? 'fait avec Averse' : '', beat: now >= 0 ? V.beat : 0 }));
 const dit = t => { $('#a-info').textContent = t; };
 function puces(id, l, cle) { const e = $(id); e.innerHTML = l.map(([k, n, c]) => `<button type="button" data-k="${k}" aria-pressed="${String(A[cle]) === String(k)}"${c ? ` style="--c:${c}" aria-label="${n}" title="${n}"` : ''}>${c ? '' : n}</button>`).join(''); e.addEventListener('click', x => { const b = x.target.closest('button'); if (!b) return; A[cle] = cle === 'vitesse' ? +b.dataset.k : b.dataset.k; e.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); if (cle === 'vitesse' && now >= 0) play(A.vitesse); if (cle === 'lieu') { V.show(A.lieu); const p = pic(A.lieu); if (!p.complete) p.onload = () => { if (!vue.on) vue.once(); }; } if (!vue.on) vue.once(); }); }
-puces('#a-lieu', LIEUX, 'lieu'); puces('#a-teinte', Object.entries(Apercu.COLORS).map(([k, c]) => [k, c[0], c[1]]), 'teinte'); puces('#a-vitesse', MODES.map((m, i) => [i, ['Original', 'Ralenti', 'Speed up', 'Nightcore'][i]]), 'vitesse');
+puces('#a-lieu', LIEUX, 'lieu'); puces('#a-teinte', Object.entries(Apercu.COLORS).map(([k, c]) => [k, c[0], c[1]]), 'teinte'); puces('#a-temps', Object.entries(Ambiances.NAMES).map(([k, n]) => [k, n[1]]), 'temps'); puces('#a-vitesse', MODES.map((m, i) => [i, ['Original', 'Ralenti', 'Speed up', 'Nightcore'][i]]), 'vitesse');
 for (const [id, k] of [['#a-orage', 'orage'], ['#a-petit', 'petit']]) $(id).addEventListener('click', e => { A[k] = !A[k]; e.currentTarget.setAttribute('aria-pressed', A[k]); if (!vue.on) vue.once(); });
 $('#texte').addEventListener('input', e => { mots = Apercu.words(e.target.value); vue.reset(); });
 var atelier = () => { $('#a-jouer').textContent = now >= 0 ? 'Arrêter' : 'Lancer'; if (now >= 0 && now !== A.vitesse && !rec) { A.vitesse = now; $('#a-vitesse').querySelectorAll('button').forEach((o, i) => o.setAttribute('aria-pressed', i === now)); } if (now < 0 && rec) finir(false); };
