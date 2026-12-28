@@ -73,6 +73,12 @@ function paint(name, g, f, hit, c, W, H, part = '') {
   else { if (!part) g.globalCompositeOperation = 'screen'; const over = d(g, f, hit, c, W, H); if (!part && over) { g.globalCompositeOperation = 'source-over'; over(); } }
   g.restore();
 }
-const A = { NAMES, draw, paint, clean: v => (Object.hasOwn(NAMES, String(v)) ? v : 'pluie'), layered: v => v === 'voiture' || v === 'cassette' };
+/** Ondes du son : level(i) = force du son il y a i images (0 à 1). Du centre vers les bords, comme une goutte dans l'eau. */
+function wave(g, level, c, W, wide) {
+  const n = 23, step = wide ? 20 : 17, w = 7, y = 1130; g.save(); g.fillStyle = c; g.shadowColor = c; g.shadowBlur = 16;
+  for (let i = -n; i <= n; i++) { const d = Math.abs(i), v = Math.max(0, Math.min(1, level(d) || 0)), h = 7 + 120 * Math.pow(v, 1.7) * (1 - 0.62 * d / n); g.globalAlpha = 0.95 - 0.7 * d / n; g.beginPath(); if (g.roundRect) g.roundRect(W / 2 + i * step - w / 2, y - h / 2, w, h, w / 2); else g.rect(W / 2 + i * step - w / 2, y - h / 2, w, h); g.fill(); }
+  g.restore();
+}
+const A = { wave, NAMES, draw, paint, clean: v => (Object.hasOwn(NAMES, String(v)) ? v : 'pluie'), layered: v => v === 'voiture' || v === 'cassette' };
 if (typeof module !== 'undefined' && module.exports) module.exports = A; else root.Ambiances = A;
 })(typeof window !== 'undefined' ? window : globalThis);

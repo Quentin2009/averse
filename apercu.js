@@ -31,7 +31,7 @@ function sound(el) {
 }
 /** Dessine en continu dans un canvas. read() rend les réglages du moment : { image, film, words, color, plain, storm, rate, title, sign, beat, time } */
 function live(canvas, read) {
-  const g = canvas.getContext('2d'), mots = new Map(); let on = false, t0 = 0, prev = 0, hit = 0, strike = -9, count = 0, quiet = 0, raf = 0;
+  const g = canvas.getContext('2d'), mots = new Map(), past = []; let on = false, t0 = 0, prev = 0, hit = 0, strike = -9, count = 0, quiet = 0, raf = 0;
   const size = s => { let w = mots.get(s); if (!w) { g.font = `900 100px ${FONT}`; w = Math.max(0.1, g.measureText(s.toUpperCase()).width / 100); if (mots.size > 400) mots.clear(); mots.set(s, w); } return w; };
   function draw(now) {
     const o = read(), dt = Math.min(0.1, (now - prev) / 1000); prev = now; W = canvas.width * H / canvas.height; const t = o.time ?? (now - t0) / 1000, f = t * 30, k = canvas.height / H, [, color, accent] = COLORS[o.color] || COLORS.nuit;
@@ -47,6 +47,7 @@ function live(canvas, read) {
     const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.45)'); v.addColorStop(0.22, 'rgba(0,0,0,.12)'); v.addColorStop(0.66, 'rgba(0,0,0,.16)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
     if (o.pulse && hit > 0.05) { const q = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.hypot(W, H) * 0.55); q.addColorStop(0, color + '00'); q.addColorStop(1, color + Math.round(120 * hit).toString(16).padStart(2, '0')); g.globalCompositeOperation = 'screen'; g.fillStyle = q; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
     window.Ambiances.paint(window.Ambiances.clean(o.weather), g, f, hit, color, W, H);
+    past.unshift(Math.max(hit, Math.min(1, b * 0.8))); past.length = Math.min(past.length, 60); if (o.wave) window.Ambiances.wave(g, i => past[i] || 0, color, W, W >= H);
     // Le mot du moment ; sans texte, le titre
     const w = o.words, at = w && w.list.length ? (t * (o.rate || 1)) % w.length : 0, m = w && w.list.length ? w.list.find(x => at >= x.f && at < x.u) : o.title ? { t: o.title, f: -9 } : null;
     if (m) { const c = m.k ? accent : color, wide = size(m.t), px = Math.min((o.plain ? 92 : m.k ? 168 : 146) * (W >= H ? 1.45 : 1), W * 0.778 / wide), pop = Math.min(1 + (o.plain ? 0.06 : 0.2) * Math.exp(-(at - m.f) * 30 / 1.7), Math.max(1, W * 0.852 / (px * wide))) * (1 + 0.025 * hit);
