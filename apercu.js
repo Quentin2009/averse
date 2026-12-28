@@ -27,7 +27,7 @@ function sound(el) {
   // Même ordre que le montage : basses, écho, puis le son qui tourne (un tour en 8 s environ)
   const bass = ac.createBiquadFilter(), pan = ac.createStereoPanner(), lfo = ac.createOscillator(), depth = ac.createGain(); bass.type = 'lowshelf'; bass.frequency.value = 110; bass.gain.value = 0; lfo.frequency.value = 1 / 8; depth.gain.value = 0; lfo.connect(depth).connect(pan.pan); lfo.start();
   src.connect(an); src.connect(bass); bass.connect(out); bass.connect(v).connect(wet).connect(out); out.connect(pan).connect(ac.destination);
-  return { ac, out, wet, set(m) { bass.gain.value = m.bass * 0.9; wet.gain.value = m.echo * 0.1; depth.gain.value = m.spin * 0.095; out.gain.value = 1 - m.bass * 0.045; }, beat() { an.getByteFrequencyData(data); const x = (data[1] + data[2] + data[3]) / 765, r = Math.max(0, Math.min(1, (x - low) * 5)); low += (x - low) * 0.06; return r; } };
+  return { ac, out, wet, freq: data, set(m) { bass.gain.value = m.bass * 0.9; wet.gain.value = m.echo * 0.1; depth.gain.value = m.spin * 0.095; out.gain.value = 1 - m.bass * 0.045; }, beat() { an.getByteFrequencyData(data); const x = (data[1] + data[2] + data[3]) / 765, r = Math.max(0, Math.min(1, (x - low) * 5)); low += (x - low) * 0.06; return r; } };
 }
 /** Dessine en continu dans un canvas. read() rend les réglages du moment : { image, film, words, color, plain, storm, rate, title, sign, beat, time } */
 function live(canvas, read) {
