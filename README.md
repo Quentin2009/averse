@@ -28,6 +28,8 @@ ralentie ou accélérée, sombre, avec les paroles qui tombent au bon moment.
 ### Ce que ça fait
 
 - 🌧️ **La pluie et le néon.** Un mot à la fois, en couleur, sur une image sombre.
+- 💿 **Cinq lecteurs.** iPhone sombre ou clair, vinyle, autoradio, vieux baladeur.
+- 🗓️ **Les séries.** Tes chansons deviennent une vidéo par jour.
 - 🎚️ **Quatre vitesses.** Normale, slowed + reverb, speed up, nightcore.
 - 🎤 **Les paroles calées.** Tu les colles, Averse les place sur la voix.
 - 🎯 **Le meilleur passage.** Averse écoute la chanson et propose où commencer.
@@ -62,6 +64,10 @@ ralentie ou accélérée, sombre, avec les paroles qui tombent au bon moment.
 <img src="eiffel.jpg" alt="Tour Eiffel" width="15%"> <img src="arc.jpg" alt="Arc de Triomphe" width="15%"> <img src="route.jpg" alt="Autoroute" width="15%"> <img src="tours.jpg" alt="Les tours" width="15%"> <img src="metro.jpg" alt="Métro aérien" width="15%"> <img src="mer.jpg" alt="Mer sous la lune" width="15%">
 </p>
 
+## 🎞️ La démo
+
+[Averse en 30 secondes](https://quentin2009.github.io/averse/film-fr.mp4) · [In English](https://quentin2009.github.io/averse/en.html) · [En español](https://quentin2009.github.io/averse/es.html)
+
 ## 🔒 Tes données
 
 - Le montage se fait **sur ton PC**. Tes vidéos et tes clés ne sont jamais envoyées au créateur d’Averse.
@@ -75,6 +81,7 @@ Tout est expliqué sur la page [Confidentialité](https://quentin2009.github.io/
 <details><summary><b>C’est vraiment gratuit ?</b></summary><br>Oui. Le montage tourne sur ton ordinateur, pas sur un serveur payant.</details>
 <details><summary><b>Et sur Mac, Linux ou téléphone ?</b></summary><br>L’application est faite pour Windows 10 et 11. Une version d’essai existe pour Mac et Linux (`Averse-Mac-Linux.tar.gz`, puis `bash installer.sh`). L’<a href="https://quentin2009.github.io/averse/#atelier">essai en ligne</a>, lui, marche aussi sur téléphone.</details>
 <details><summary><b>J’ai le droit d’utiliser n’importe quelle chanson ?</b></summary><br>Non. Utilise seulement ce que tu as le droit de publier. TikTok, YouTube et Instagram peuvent couper le son ou retirer une vidéo.</details>
+<details><summary><b>Ça ne marche pas ?</b></summary><br>Écran bleu de Windows, mail non reçu, paroles décalées : les solutions sont sur la page <a href="https://quentin2009.github.io/averse/aide.html">Un problème ?</a>.</details>
 <details><summary><b>Où est le code ?</b></summary><br>Ce dépôt contient le site. Le programme est dans les <a href="https://github.com/Quentin2009/averse/releases/latest">Releases</a>.</details>
 
 <br>

@@ -60,9 +60,11 @@ let t0 = 0, wordDone = false; const drawWord = s => { x2.setTransform(1, 0, 0, 1
   x2.setLineDash([]); x2.globalAlpha = 1; DRIPS.forEach(([i, a, b, n], q) => { const g = Math.max(0, Math.min(1, (s - 2.9 - q * .5) / 5)); if (!g) return; x2.setTransform(1.281, 0, 0, 1.531, 22 + i * 157.5, 21); x2.lineWidth = 3.6; const y = b + n * .5 * (1 - (1 - g) ** 2); x2.beginPath(); x2.moveTo(a, b); x2.lineTo(a, y); x2.stroke(); x2.lineWidth = 6; x2.beginPath(); x2.moveTo(a, y); x2.lineTo(a, y + .1); x2.stroke(); });
   gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, wc); };
 let glass = []; api.panels = () => { glass = [...document.querySelectorAll('[data-glass]')]; kick(); }; const rects = new Float32Array(N * 4), radii = new Float32Array(N), zones = [...document.querySelectorAll('[data-fog]')];
-let q = Math.min(devicePixelRatio || 1, 1.5), K = 1, T = 20, fog = 1, dim = 0, flash = 0, mix = 0, cur = null, next = null, prev = 0, slow = 0, seen = 0, queued = false, beat = 0, fA = .47, fB = .47;
+// Téléphone ou petit ordinateur : image moins fine dès le départ, et 30 images par seconde si ça ne suffit pas
+const touch = matchMedia('(pointer:coarse)').matches, weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || !!navigator.connection?.saveData; let half = weak && touch, odd = false;
+let q = Math.min(devicePixelRatio || 1, weak ? .75 : touch ? 1 : 1.5), K = 1, T = 20, fog = 1, dim = 0, flash = 0, mix = 0, cur = null, next = null, prev = 0, slow = 0, seen = 0, queued = false, beat = 0, fA = .47, fB = .47;
 const size = () => { let k = q; const px = innerWidth * innerHeight * k * k; if (px > 1.9e6) k *= Math.sqrt(1.9e6 / px); K = k; const w = Math.round(c.clientWidth * k), H = Math.round(c.clientHeight * k); if (c.width !== w || c.height !== H) { c.width = w; c.height = H; gl.viewport(0, 0, w, H); } };
-const frame = t => { queued = false; if (!cur) return; const dt = Math.min(60, t - prev || 16) / 1000; prev = t; T += still ? 0 : dt * api.pace; size();
+const frame = t => { queued = false; if (!cur) return; if (half && !still && (odd = !odd)) return kick(); const dt = Math.min(60, t - prev || 16) / 1000; prev = t; T += still ? 0 : dt * api.pace; size();
   // Zone au milieu de l'écran : elle règle la buée et l'obscurité
   let z = zones[0], y = innerHeight * .55; for (const s of zones) if (s.getBoundingClientRect().top < y) z = s; const e = still ? 1 : 1 - Math.exp(-dt * 3.2); fog += (+z.dataset.fog - fog) * e; dim += (+z.dataset.dim - dim) * e; flash *= Math.exp(-dt * 4.5); beat += (api.beat - beat) * .35; if (flash < .004) flash = 0;
   if (next) { mix = still ? 1 : Math.min(1, mix + dt * 1.4); if (mix >= 1) { cur = next; fA = fB; next = null; mix = 0; } }
@@ -75,13 +77,13 @@ const frame = t => { queued = false; if (!cur) return; const dt = Math.min(60, t
   for (const [k, v] of [['T', T], ['K', K], ['X', mix * mix * (3 - 2 * mix)], ['FA', fA], ['FB', fB], ['FOG', fog], ['DIM', dim], ['FL', flash], ['BT', beat], ['WS', 1]]) gl.uniform1f(U[k], v);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   // Ordinateur trop lent : image moins fine, jamais saccadée
-  if (++seen > 30 && !still && wordDone) { slow = slow * .95 + dt * 50; if (slow / 1000 > .024 && seen > 90 && q > .5) { q *= .8; seen = 0; slow = 0; } }
+  if (++seen > 30 && !still) { slow = slow * .95 + dt * 50; if (slow / 1000 > (wordDone ? .024 : .032) * (half ? 1.7 : 1) && seen > 90) { if (q > .5) q *= .8; else half = true; seen = 31; slow = 0; } }
   if (!still || next || (live && 0)) kick(); };
 function kick() { if (!queued && !document.hidden) { queued = true; requestAnimationFrame(frame); } }
 api.show = n => !api.ok ? Promise.resolve() : load(n).then(t => { if (n === api.scene && cur) return; api.scene = n; if (next) { cur = next; fA = fB; } if (!cur) { cur = t; fA = fB = FOCUS[n]; t0 = performance.now(); } else { next = t; fB = FOCUS[n]; mix = 0; api.flash(.55); } kick(); });
 api.flash = v => { if (!still) flash = Math.max(flash, v); kick(); };
 api.ok = true; document.documentElement.classList.add('gl'); for (const e of ['scroll', 'resize']) addEventListener(e, kick, { passive: true }); document.addEventListener('visibilitychange', () => { prev = performance.now(); kick(); });
-const down = () => { api.ok = false; cur = null; c.style.display = 'none'; document.documentElement.classList.remove('gl'); document.documentElement.style.backgroundImage = `url(${api.scene}.jpg)`; }; c.addEventListener('webglcontextlost', down); api.stats = () => ({ q, K, w: c.width, h: c.height, seen });
+const down = () => { api.ok = false; cur = null; c.style.display = 'none'; document.documentElement.classList.remove('gl'); document.documentElement.style.backgroundImage = `url(${api.scene}.jpg)`; }; c.addEventListener('webglcontextlost', down); api.stats = () => ({ q, half, K, w: c.width, h: c.height, seen });
 api.panels(); api.show('eiffel').catch(down);
 return api;
 })();

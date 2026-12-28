@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Adresse confirmée, Averse</title><link rel="icon" href="icone.png">
 <style>:root{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0c0818;color:#f4f0ff;font:18px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}main{width:min(520px,100% - 40px);padding:40px 0}h1{font-size:clamp(34px,6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:22px 0 14px}p{margin:0 0 14px;color:#cfc6e4}a{color:#cdaeff}</style></head>
-<body><main><img src="icone.png" alt="" width="64" height="64"><h1 id="t">Adresse confirmée</h1><p id="p">Retourne dans Averse et connecte-toi avec ton adresse et ton mot de passe.</p><p><a href="./">Voir le site</a></p></main>
+<body><main><img src="icone.png" alt="" width="64" height="64"><h1 id="t">Adresse confirmée</h1><p id="p">Retourne dans Averse et connecte-toi avec ton adresse et ton mot de passe.</p><p><a id="v" href="./">Voir le site</a></p></main>
 <script>
 // Supabase ajoute la session ou l'erreur après le « # » : on lit l'erreur, puis on efface tout de la barre d'adresse.
+const LG = { en: ['Address confirmed', 'Go back to Averse and sign in with your address and password.', 'See the website', 'This link no longer works', 'It may already have been used. Try signing in to Averse. If that fails, sign up again with the same address.', 'en.html'], es: ['Dirección confirmada', 'Vuelve a Averse e inicia sesión con tu correo y tu contraseña.', 'Ver el sitio', 'Este enlace ya no funciona', 'Puede que ya se haya usado. Prueba a iniciar sesión en Averse. Si no, repite el registro con el mismo correo.', 'es.html'] }, lg = (navigator.language || 'fr').slice(0, 2).toLowerCase(), L = lg === 'fr' ? null : LG[lg] || LG.en;
+if (L) { document.documentElement.lang = L === LG.es ? 'es' : 'en'; document.title = L[0] + ', Averse'; t.textContent = L[0]; p.textContent = L[1]; v.textContent = L[2]; v.href = L[5]; }
 const q = new URLSearchParams(location.hash.slice(1) || location.search);
-if (q.get('error') || q.get('error_code')) { document.title = 'Lien expiré, Averse'; t.textContent = 'Ce lien ne marche plus'; p.textContent = 'Il a peut-être déjà servi. Essaie de te connecter dans Averse. Sinon, recommence l’inscription avec la même adresse.'; }
+if (q.get('error') || q.get('error_code')) { document.title = L ? L[3] + ', Averse' : 'Lien expiré, Averse'; t.textContent = L ? L[3] : 'Ce lien ne marche plus'; p.textContent = L ? L[4] : 'Il a peut-être déjà servi. Essaie de te connecter dans Averse. Sinon, recommence l’inscription avec la même adresse.'; }
 history.replaceState(null, '', location.pathname);
 </script></body></html>

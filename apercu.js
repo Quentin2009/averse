@@ -35,7 +35,9 @@ function live(canvas, read) {
   const size = s => { let w = mots.get(s); if (!w) { g.font = `900 100px ${FONT}`; w = Math.max(0.1, g.measureText(s.toUpperCase()).width / 100); if (mots.size > 400) mots.clear(); mots.set(s, w); } return w; };
   function draw(now) {
     const o = read(), dt = Math.min(0.1, (now - prev) / 1000); prev = now; W = canvas.width * H / canvas.height; const t = o.time ?? (now - t0) / 1000, f = t * 30, k = canvas.height / H, [, color, accent] = COLORS[o.color] || COLORS.nuit;
-    const b = o.beat || 0; hit = Math.max(hit * Math.exp(-dt * 9), b); quiet += dt; if (o.storm && ((b > 0.72 && quiet > 1.6) || quiet > 5)) { strike = now; count++; quiet = 0; }
+    const b = o.beat || 0; hit = Math.max(hit * Math.exp(-dt * 9), b); quiet += dt;
+    if (o.skin && window.Lecteur) { window.Lecteur.paint(g, canvas.width, canvas.height, { skin: o.skin, move: true, title: o.title, artist: o.artist, img: o.cover, now: o.now ?? t, length: o.length || 180, level: o.playing ? 0.25 + hit : 0.35, t }); if (o.sign) { g.font = `700 ${Math.round(canvas.width / 36)}px "Segoe UI",Arial,sans-serif`; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(o.sign, canvas.width / 2, canvas.height * 0.9); } return; }
+    if (o.storm && ((b > 0.72 && quiet > 1.6) || quiet > 5)) { strike = now; count++; quiet = 0; }
     const age = (now - strike) / 1000 * 30, flash = o.storm && age < 14 ? (age < 1 ? 1 : age < 2 ? 0.45 : Math.exp(-(age - 2) / 3.2) * 0.85) : 0;
     g.setTransform(k, 0, 0, k, 0, 0); g.fillStyle = '#04030c'; g.fillRect(0, 0, W, H);
     const film = o.film && o.film.videoWidth ? o.film : null, pic = film || (o.image && o.image.complete && o.image.naturalWidth ? o.image : null);
