@@ -1,7 +1,7 @@
 // La vitre : ville floue, gouttes, buée qu'on essuie, panneaux de verre qui déforment ce qu'il y a derrière. WebGL2, sans bibliothèque.
 window.Vitre = (() => {
 const c = document.querySelector('#vitre'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const api = { ok: false, pace: 1, beat: 0, scene: 'eiffel', show() {}, flash() {}, still };
+const api = { ok: false, pace: 1, beat: 0, scene: document.querySelector('#mot').dataset.decor || 'eiffel', show() {}, flash() {}, still };
 const gl = c.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return api;
 const N = 14, FOCUS = { eiffel: .47, arc: .5, route: .56, tours: .5, metro: .5, mer: .46 };
 const FS = `#version 300 es
@@ -53,11 +53,13 @@ addEventListener('touchstart', () => { last = null; }, { passive: true }); addEv
 document.addEventListener('pointerleave', () => { last = null; });
 // « AVERSE » tracé au doigt, avec quelques coulures
 const word = document.querySelector('#mot'), wc = document.createElement('canvas'), x2 = wc.getContext('2d', { willReadFrequently: true }); wc.width = 960; wc.height = 250; tex(3, gl.CLAMP_TO_EDGE, gl.LINEAR);
-const LET = [['M6 98Q30 48 46 4Q62 46 92 97', 'M20 66Q46 58 80 64'], ['M4 4Q26 58 46 97Q66 50 92 3'], ['M88 5Q42 1 12 6Q8 50 13 96Q48 99 90 94', 'M14 49Q44 45 78 48'], ['M12 98Q8 50 12 5C92 -10 98 52 16 52Q54 66 92 97'], ['M88 16C60 -8 6 2 14 30C22 56 88 42 88 72C88 104 26 104 8 82'], ['M88 5Q42 1 12 6Q8 50 13 96Q48 99 90 94', 'M14 49Q44 45 78 48']];
-const strokes = LET.flatMap((l, i) => l.map(d => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); return { p: new Path2D(d), n: e.getTotalLength(), i }; })), total = strokes.reduce((s, k) => s + k.n, 0), DRIPS = [[0, 92, 97, 70], [2, 14, 97, 46], [3, 92, 97, 84], [4, 10, 84, 58], [1, 46, 97, 40]];
+const GLY = { A: ['M6 98Q30 48 46 4Q62 46 92 97', 'M20 66Q46 58 80 64'], V: ['M4 4Q26 58 46 97Q66 50 92 3'], E: ['M88 5Q42 1 12 6Q8 50 13 96Q48 99 90 94', 'M14 49Q44 45 78 48'], R: ['M12 98Q8 50 12 5C92 -10 98 52 16 52Q54 66 92 97'], S: ['M88 16C60 -8 6 2 14 30C22 56 88 42 88 72C88 104 26 104 8 82'], G: ['M88 20C70 -6 8 -4 9 52C10 108 90 106 89 58Q74 54 55 57'], U: ['M10 4Q5 60 16 82Q48 114 80 80Q92 56 87 3'], I: ['M18 4Q13 50 18 97'], H: ['M12 4Q8 50 13 97', 'M88 4Q92 50 87 97', 'M11 52Q50 46 89 50'], L: ['M14 4Q8 50 13 95Q48 99 88 94'], P: ['M13 98Q8 50 12 5C92 -8 98 56 15 55'], Y: ['M8 4Q28 44 50 50Q74 40 92 4', 'M50 50Q46 76 50 97'], 'Í': ['M18 26Q13 60 18 97', 'M12 9Q22 6 32 -3'], D: ['M12 97Q7 50 13 5C70 -4 94 24 92 52C90 88 58 102 12 97'] };
+// Le mot à écrire : « AVERSE », ou celui de data-mot (« GUIDE » sur la page du guide). Chaque lettre a sa largeur ; les coulures partent du bas des traits.
+const NAME = word.dataset.mot || 'AVERSE', WIDE = l => l === 'I' || l === 'Í' ? 36 : 100, SPAN = [...NAME].reduce((n, l) => n + WIDE(l) + 22.95, -22.95), SX = 916 / SPAN; let at = 22; const LET = [...NAME].map(l => { const o = { d: GLY[l], x: at }; at += (WIDE(l) + 22.95) * SX; return o; }); word.style.setProperty('--ratio', (3.84 * SPAN / 714.75).toFixed(3));
+const strokes = LET.flatMap(l => l.d.map(d => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); return { p: new Path2D(d), n: e.getTotalLength(), x: l.x }; })), total = strokes.reduce((s, k) => s + k.n, 0), DRIPS = NAME === 'AVERSE' ? [[0, 92, 97, 70], [2, 14, 97, 46], [3, 92, 97, 84], [4, 10, 84, 58], [1, 46, 97, 40]] : [[0, 74, 90, 62], [2, 18, 97, 84], [NAME.length - 1, 92, 95, 50], [1, 47, 97, 40]];
 let t0 = 0, wordDone = false; const drawWord = s => { x2.setTransform(1, 0, 0, 1, 0, 0); x2.globalAlpha = 1; x2.fillStyle = '#000'; x2.fillRect(0, 0, 960, 250); x2.strokeStyle = '#fff'; x2.lineCap = x2.lineJoin = 'round'; let left = total * Math.min(1, s / 2.6);
-  for (const k of strokes) { if (left <= 0) break; x2.setTransform(1.281, 0, 0, 1.531, 22 + k.i * 157.5, 21); x2.setLineDash(left >= k.n ? [] : [left, 999]); for (const [w, a] of [[17, .22], [14.5, .4], [12, 1]]) { x2.lineWidth = w; x2.globalAlpha = a; x2.stroke(k.p); } left -= k.n; }
-  x2.setLineDash([]); x2.globalAlpha = 1; DRIPS.forEach(([i, a, b, n], q) => { const g = Math.max(0, Math.min(1, (s - 2.9 - q * .5) / 5)); if (!g) return; x2.setTransform(1.281, 0, 0, 1.531, 22 + i * 157.5, 21); x2.lineWidth = 3.6; const y = b + n * .5 * (1 - (1 - g) ** 2); x2.beginPath(); x2.moveTo(a, b); x2.lineTo(a, y); x2.stroke(); x2.lineWidth = 6; x2.beginPath(); x2.moveTo(a, y); x2.lineTo(a, y + .1); x2.stroke(); });
+  for (const k of strokes) { if (left <= 0) break; x2.setTransform(SX, 0, 0, 1.531, k.x, 21); x2.setLineDash(left >= k.n ? [] : [left, 999]); for (const [w, a] of [[17, .22], [14.5, .4], [12, 1]]) { x2.lineWidth = w; x2.globalAlpha = a; x2.stroke(k.p); } left -= k.n; }
+  x2.setLineDash([]); x2.globalAlpha = 1; DRIPS.forEach(([i, a, b, n], q) => { const g = Math.max(0, Math.min(1, (s - 2.9 - q * .5) / 5)); if (!g) return; x2.setTransform(SX, 0, 0, 1.531, LET[i].x, 21); x2.lineWidth = 3.6; const y = b + n * .5 * (1 - (1 - g) ** 2); x2.beginPath(); x2.moveTo(a, b); x2.lineTo(a, y); x2.stroke(); x2.lineWidth = 6; x2.beginPath(); x2.moveTo(a, y); x2.lineTo(a, y + .1); x2.stroke(); });
   gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, wc); };
 let glass = []; api.panels = () => { glass = [...document.querySelectorAll('[data-glass]')]; kick(); }; const rects = new Float32Array(N * 4), radii = new Float32Array(N), zones = [...document.querySelectorAll('[data-fog]')];
 // Téléphone ou petit ordinateur : image moins fine dès le départ, et 30 images par seconde si ça ne suffit pas
@@ -80,10 +82,10 @@ const frame = t => { queued = false; if (!cur) return; if (half && !still && (od
   if (++seen > 30 && !still) { slow = slow * .95 + dt * 50; if (slow / 1000 > (wordDone ? .024 : .032) * (half ? 1.7 : 1) && seen > 90) { if (q > .5) q *= .8; else half = true; seen = 31; slow = 0; } }
   if (!still || next || (live && 0)) kick(); };
 function kick() { if (!queued && !document.hidden) { queued = true; requestAnimationFrame(frame); } }
-api.show = n => !api.ok ? Promise.resolve() : load(n).then(t => { if (n === api.scene && cur) return; api.scene = n; if (next) { cur = next; fA = fB; } if (!cur) { cur = t; fA = fB = FOCUS[n]; t0 = performance.now(); } else { next = t; fB = FOCUS[n]; mix = 0; api.flash(.55); } kick(); });
+api.show = (n, soft) => !api.ok ? Promise.resolve() : load(n).then(t => { if (n === api.scene && cur) return; api.scene = n; if (next) { cur = next; fA = fB; } if (!cur) { cur = t; fA = fB = FOCUS[n]; t0 = performance.now(); } else { next = t; fB = FOCUS[n]; mix = 0; if (!soft) api.flash(.55); } kick(); });
 api.flash = v => { if (!still) flash = Math.max(flash, v); kick(); };
 api.ok = true; document.documentElement.classList.add('gl'); for (const e of ['scroll', 'resize']) addEventListener(e, kick, { passive: true }); document.addEventListener('visibilitychange', () => { prev = performance.now(); kick(); });
 const down = () => { api.ok = false; cur = null; c.style.display = 'none'; document.documentElement.classList.remove('gl'); document.documentElement.style.backgroundImage = `url(${api.scene}.jpg)`; }; c.addEventListener('webglcontextlost', down); api.stats = () => ({ q, half, K, w: c.width, h: c.height, seen });
-api.panels(); api.show('eiffel').catch(down);
+api.panels(); api.show(api.scene).catch(down);
 return api;
 })();
